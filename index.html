@@ -307,6 +307,95 @@ opacity:.6;
     line-height:1.8;
     color:rgba(255,255,255,.75);
 }
+/* ==========================
+        PRODUCT GALLERY
+========================== */
+
+.gallery{
+    padding:140px 8%;
+    text-align:center;
+}
+
+.slider{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    margin-top:60px;
+}
+
+.product-view{
+    width:520px;
+    height:520px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+}
+
+/* blue glow behind PNG */
+
+.product-view::before{
+    content:"";
+    position:absolute;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    background:radial-gradient(circle,
+    rgba(21,101,255,.35),
+    transparent 70%);
+    filter:blur(40px);
+    z-index:-1;
+}
+
+.product-view img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    user-select:none;
+    pointer-events:none;
+    transition:.45s ease;
+}
+
+.slider button{
+    width:65px;
+    height:65px;
+    border:none;
+    border-radius:50%;
+    background:#1565ff;
+    color:#fff;
+    font-size:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.slider button:hover{
+    background:#2979ff;
+    transform:scale(1.08);
+}
+
+@media(max-width:768px){
+
+.product-view{
+    width:280px;
+    height:280px;
+}
+
+.slider{
+    gap:15px;
+}
+
+.slider button{
+    width:48px;
+    height:48px;
+    font-size:22px;
+}
+
+}
+
+
 
 /* ==========================================
                ABOUT SECTION
@@ -1015,6 +1104,29 @@ Controllers, headphones and gaming equipment.
 </div>
 
 </section>
+
+<section class="gallery" id="gallery">
+
+    <div class="section-title">
+        <span>GALLERY</span>
+        <h2>Featured Products</h2>
+        <p>Browse our latest premium devices.</p>
+    </div>
+
+    <div class="slider">
+
+        <button id="prev">&#10094;</button>
+
+        <div class="product-view">
+            <img id="productImage" src="iphone.png" alt="Product">
+        </div>
+
+        <button id="next">&#10095;</button>
+
+    </div>
+
+</section>
+</section>
 <section class="about" id="about">
 
 <div class="about-left">
@@ -1224,6 +1336,25 @@ window.addEventListener("resize", () => {
     }
 
 });
+const images = [
+    "iphone.png",
+    "s 24.png",
+    "ps 5.png",
+];
+
+let current = 0;
+
+const img = document.getElementById("productImage");
+
+document.getElementById("next").onclick = () => {
+    current = (current + 1) % images.length;
+    img.src = images[current];
+}
+
+document.getElementById("prev").onclick = () => {
+    current = (current - 1 + images.length) % images.length;
+    img.src = images[current];
+}
 
 </script>
 </body>
